@@ -1,0 +1,18 @@
+flowchart TD
+    start(["Início"]) --> classify["classify<br/>Ler pedido, envio, intenção e percentual"]
+    classify -->|Fora do escopo, dúvida ou confiança baixa| respond
+    classify -->|Dados válidos| consult_delivery["consult_delivery<br/>get_delivery_status"]
+    consult_delivery -->|Rastreio, recusa, simulação ou falha logística| respond
+    consult_delivery -->|Solicitação de cupom| run_coupon_tool["run_coupon_tool<br/>create_discount_coupon<br/>Reconsultar entrega e aplicar a política"]
+    run_coupon_tool -->|Erro, emissão ou repetição de operação| respond
+    run_coupon_tool -->|Acima de 25% ou sem atraso| record_pending["record_pending<br/>Registrar proposta e evidências"]
+    record_pending --> approval["approval<br/>Pausar com interrupt e salvar no SQLite<br/>Prazo de 24 horas"]
+    supervisor["Revisor de logística<br/>e, sem atraso, outro de supervisão"] -.->|Decisão autenticada e Command resume| approval
+    approval -->|Conferir prazo, decisão e evidências| respond["respond<br/>Registrar o resultado e responder"]
+    respond --> final(["Fim"])
+    classDef leitura fill:#dbeafe,stroke:#1d4ed8,color:#172554
+    classDef risco fill:#fff1d4,stroke:#a35603,color:#773504
+    classDef saida fill:#dbfce7,stroke:#167644,color:#134a32
+    class consult_delivery,run_coupon_tool leitura
+    class supervisor,record_pending,approval risco
+    class start,respond,final saida

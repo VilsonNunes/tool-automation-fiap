@@ -1,0 +1,2 @@
+Coloque aqui o arquivo oficial da marca FIAP com o nome fiap-logo.svg.
+Sem ele, o cabeçalho mostra o texto "FIAP" com um traço rosa embaixo.

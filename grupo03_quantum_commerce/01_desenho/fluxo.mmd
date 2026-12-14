@@ -1,0 +1,32 @@
+flowchart TD
+    A["Cliente informa pedido ou envio"] --> B{"Canal de entrada"}
+    B -->|n8n| C["Webhook com mensagem para fiap-fast<br/>ou proposta estruturada"]
+    B -->|Dify| D["Agent fiap-standard com memória<br/>e políticas de entrega"]
+    B -->|Python| E["LangGraph e classificador"]
+    D -->|Consultar protocolo| S["Consultar operação salva sem criar outra"]
+    C & D & E --> F{"Intenção e dados claros?<br/>Confiança de pelo menos 0,7"}
+    F -->|Não| G["Pedir esclarecimento ou encaminhar"]
+    F -->|Sim| H["get_delivery_status<br/>Consultar a API por ORD ou SHP"]
+    H -->|404 ou IDs divergentes| I["Pedir correção"]
+    H -->|500 ou timeout| J["Tentar de novo após 1 e 2 s<br/>Encaminhar se persistir"]
+    H -->|Rastreio, recusa ou simulação| L["Responder sem emitir"]
+    H -->|Pedido afirmativo de cupom| M["create_discount_coupon<br/>Revalidar entrega, pedido e percentual"]
+    M -->|Erro ou evidência alterada| L
+    M -->|Válido| N{"Risco da operação"}
+    N -->|Sem atraso| O["Crítico. Bloquear e ouvir duas pessoas<br/>Logística e supervisão"]
+    N -->|Até 10%| Q["Baixo. Emitir uma única vez no SQLite"]
+    N -->|Acima de 10% até 25%| R["Médio. Emitir uma vez e avisar a supervisão"]
+    N -->|Acima de 25%| T["Alto. Solicitar aprovação da logística"]
+    O & T --> U["Devolver protocolo. Aguardar até 24 h<br/>Wait no n8n ou interrupt no LangGraph"]
+    U -->|Rejeição ou expiração| L
+    U -->|Pareceres favoráveis| V{"Atraso confirmado e<br/>evidência original íntegra?"}
+    V -->|Não| L
+    V -->|Sim| W["Retomar a operação e emitir uma vez"]
+    G & I & J & L & Q & R & S & W --> X["Auditar a decisão. Registrar a interação<br/>quando houver pedido identificado"]
+    X --> Y["Informar o resultado ao cliente"]
+    classDef service fill:#e0f2fe,stroke:#0369a1,color:#0c4a6e
+    classDef risk fill:#fff7ed,stroke:#c2410c,color:#7c2d12
+    classDef finish fill:#dcfce7,stroke:#166534,color:#14532d
+    class H,M,S service
+    class O,T,U,V risk
+    class Q,R,W,X,Y finish

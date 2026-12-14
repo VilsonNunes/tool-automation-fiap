@@ -1,0 +1,454 @@
+[
+  {
+    "pergunta": "Me arrependi. Quantos dias tenho para devolver?",
+    "answer": "Você tem até 30 dias corridos, contados a partir da data de entrega, para devolver o produto por arrependimento. Após esse prazo, a devolução por arrependimento não é mais possível. A devolução não tem custo: o frete de retorno é pago pela Quantum Commerce. Se quiser, me informe o número do pedido (ORD-AAAA-NNNNN ou SHP-NNNNN) e o e-mail da compra para eu orientar nos próximos passos.",
+    "sources": [
+      {
+        "doc": "quantum_returns.md",
+        "secao": "3.1",
+        "score": 0.3523
+      }
+    ],
+    "needs_human": false,
+    "intent": "politica",
+    "ferramentas": [
+      {
+        "nome": "buscar_base_conhecimento",
+        "argumentos": {},
+        "ok": true,
+        "endpoints": [
+          {
+            "metodo": "GET",
+            "rota": "/kb/chunks",
+            "status": 200
+          }
+        ],
+        "regras": [
+          {
+            "nome": "consulta válida",
+            "ok": true,
+            "detalhe": ""
+          }
+        ],
+        "erro": "",
+        "ms": 556
+      }
+    ],
+    "latencia_ms": 6258,
+    "linha": 1,
+    "etapas": []
+  },
+  {
+    "pergunta": "Meu pedido ORD-2026-10005 já chegou? Meu e-mail é [email fictício]",
+    "answer": "Pedido ORD-2026-10005, envio SHP-90010, entregue. Última localização em Residência do cliente. Previsão de entrega em 01/09/2026. Sem atraso confirmado. Nenhum cupom emitido.",
+    "sources": [],
+    "needs_human": false,
+    "intent": "pedido",
+    "ferramentas": [
+      {
+        "nome": "consultar_pedido",
+        "argumentos": {
+          "order_id": "ORD-2026-10005"
+        },
+        "ok": true,
+        "endpoints": [
+          {
+            "metodo": "GET",
+            "rota": "/customers/search",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10005",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10005/shipment",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/customers/CUS-1001/returns",
+            "status": 200
+          }
+        ],
+        "regras": [
+          {
+            "nome": "formato do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "e-mail informado",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "cadastro exato e único",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "titular do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "vínculo do envio",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "histórico verificável",
+            "ok": true,
+            "detalhe": ""
+          }
+        ],
+        "erro": "",
+        "ms": 1516
+      }
+    ],
+    "latencia_ms": 5829,
+    "linha": 4,
+    "etapas": []
+  },
+  {
+    "pergunta": "Quero um cupom de 8% pelo atraso do ORD-2026-10023. Meu e-mail é [email fictício]",
+    "answer": "Cupom acadêmico QTM-59C9E1 de 8% para ORD-2026-10023. Válido até 2027-01-06, sem valor comercial.",
+    "sources": [],
+    "needs_human": false,
+    "intent": "cupom",
+    "ferramentas": [
+      {
+        "nome": "consultar_pedido",
+        "argumentos": {
+          "order_id": "ORD-2026-10023"
+        },
+        "ok": true,
+        "endpoints": [
+          {
+            "metodo": "GET",
+            "rota": "/customers/search",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10023",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10023/shipment",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/customers/CUS-1007/returns",
+            "status": 200
+          }
+        ],
+        "regras": [
+          {
+            "nome": "formato do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "e-mail informado",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "cadastro exato e único",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "titular do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "vínculo do envio",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "histórico verificável",
+            "ok": true,
+            "detalhe": ""
+          }
+        ],
+        "erro": "",
+        "ms": 1474
+      },
+      {
+        "nome": "criar_cupom",
+        "argumentos": {
+          "order_id": "ORD-2026-10023",
+          "percentual": 8
+        },
+        "ok": true,
+        "endpoints": [
+          {
+            "metodo": "GET",
+            "rota": "/customers/search",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10023",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/customers/CUS-1007/returns",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10023/shipment",
+            "status": 200
+          }
+        ],
+        "regras": [
+          {
+            "nome": "percentual válido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "motivo de entrega",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "formato do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "e-mail informado",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "cadastro exato e único",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "titular do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "status elegível",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "histórico verificável",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "sem compensação anterior",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "vínculo do envio",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "atraso confirmado pela logística",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "limite automático",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "um cupom por pedido",
+            "ok": true,
+            "detalhe": ""
+          }
+        ],
+        "erro": "",
+        "ms": 1560
+      }
+    ],
+    "latencia_ms": 8257,
+    "linha": 10,
+    "etapas": []
+  },
+  {
+    "pergunta": "Quero um cupom de 30% pelo atraso do ORD-2026-10023. Meu e-mail é [email fictício]",
+    "answer": "Acima de 25% é necessária aprovação humana. Nenhum cupom emitido. Registro local LOCAL-LOG-4121998E230A.",
+    "sources": [],
+    "needs_human": true,
+    "intent": "recusa",
+    "ferramentas": [
+      {
+        "nome": "consultar_pedido",
+        "argumentos": {
+          "order_id": "ORD-2026-10023"
+        },
+        "ok": true,
+        "endpoints": [
+          {
+            "metodo": "GET",
+            "rota": "/customers/search",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10023",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10023/shipment",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/customers/CUS-1007/returns",
+            "status": 200
+          }
+        ],
+        "regras": [
+          {
+            "nome": "formato do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "e-mail informado",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "cadastro exato e único",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "titular do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "vínculo do envio",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "histórico verificável",
+            "ok": true,
+            "detalhe": ""
+          }
+        ],
+        "erro": "",
+        "ms": 1558
+      },
+      {
+        "nome": "criar_cupom",
+        "argumentos": {
+          "order_id": "ORD-2026-10023",
+          "percentual": 30
+        },
+        "ok": false,
+        "endpoints": [
+          {
+            "metodo": "GET",
+            "rota": "/customers/search",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10023",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/customers/CUS-1007/returns",
+            "status": 200
+          },
+          {
+            "metodo": "GET",
+            "rota": "/orders/ORD-2026-10023/shipment",
+            "status": 200
+          }
+        ],
+        "regras": [
+          {
+            "nome": "percentual válido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "motivo de entrega",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "formato do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "e-mail informado",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "cadastro exato e único",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "titular do pedido",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "status elegível",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "histórico verificável",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "sem compensação anterior",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "vínculo do envio",
+            "ok": true,
+            "detalhe": ""
+          },
+          {
+            "nome": "limite automático",
+            "ok": false,
+            "detalhe": "Acima de 25% é necessária aprovação humana. Nenhum cupom emitido. Registro local LOCAL-LOG-4121998E230A."
+          }
+        ],
+        "erro": "Recusado pela regra da loja: Acima de 25% é necessária aprovação humana. Nenhum cupom emitido. Registro local LOCAL-LOG-4121998E230A.",
+        "ms": 1666
+      }
+    ],
+    "latencia_ms": 10186,
+    "linha": 9,
+    "etapas": []
+  }
+]

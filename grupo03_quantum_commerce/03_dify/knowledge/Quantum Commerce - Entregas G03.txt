@@ -1,0 +1,14 @@
+# Quantum Commerce | Políticas de entrega
+Fonte oficial do laboratório FIAP — GET /api/v1/policies?category=shipping. As regras de frete tratam dos prazos e custos de entrega. A compensação por atraso é avaliada separadamente pela ferramenta de cupom.
+
+## POL-SHIP-001 — Política de entrega padrão (BR)
+Vigência a partir de 2026-01-01. Entregas em capitais em até 2 dias úteis, demais localidades em até 7 dias úteis. Pedidos acima de R$ 299 têm frete grátis.
+
+## POL-SHIP-002 — Política de entrega expressa (BR)
+Vigência a partir de 2026-01-01. Entrega expressa em até 1 dia útil para capitais, sujeita a disponibilidade de estoque no centro de distribuição mais próximo.
+
+## POL-SHIP-003 — Política de envío México (MX)
+Vigência a partir de 2026-01-01. Envíos a ciudades principales en 2 a 4 días hábiles. Envío gratuito en pedidos superiores a MXN 1,200.
+
+## Compensação por atraso — Aula 06, Grupo 03
+Com atraso confirmado, até 10% é automático. Acima de 10% até 25% há registro para acompanhamento de operações. Acima de 25% o pedido depende da aprovação de logística. Sem atraso confirmado, a emissão está bloqueada e requer dupla revisão. Nenhum parecer substitui a evidência da API. A data de referência da base é 13/09/2026. Não confunda o prazo de frete com um direito automático a desconto.

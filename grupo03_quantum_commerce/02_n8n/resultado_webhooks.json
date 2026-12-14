@@ -1,0 +1,218 @@
+{
+  "ambiente": "n8n local, webhooks e HTTP reais. API de dados simulada, regras locais sem LLM. Revisores automatizados. Destino HTTP local.",
+  "execucoes_n8n": [
+    [
+      1,
+      "success"
+    ],
+    [
+      2,
+      "success"
+    ],
+    [
+      3,
+      "success"
+    ],
+    [
+      4,
+      "success"
+    ],
+    [
+      5,
+      "success"
+    ],
+    [
+      6,
+      "success"
+    ],
+    [
+      7,
+      "success"
+    ],
+    [
+      8,
+      "success"
+    ],
+    [
+      9,
+      "success"
+    ],
+    [
+      10,
+      "success"
+    ],
+    [
+      11,
+      "success"
+    ],
+    [
+      12,
+      "success"
+    ],
+    [
+      13,
+      "success"
+    ],
+    [
+      14,
+      "success"
+    ],
+    [
+      15,
+      "success"
+    ],
+    [
+      16,
+      "success"
+    ],
+    [
+      17,
+      "success"
+    ],
+    [
+      18,
+      "success"
+    ],
+    [
+      19,
+      "success"
+    ],
+    [
+      20,
+      "success"
+    ],
+    [
+      21,
+      "success"
+    ],
+    [
+      22,
+      "success"
+    ]
+  ],
+  "cenarios": [
+    {
+      "caso": "1. Atraso 8%",
+      "resultado": "issued",
+      "operação": "711459ab-1775-41af-8f4b-80e3dd4ddd0f",
+      "risco": "baixo",
+      "emitiu": true,
+      "aviso": null
+    },
+    {
+      "caso": "2. Solicitação 30%",
+      "resultado": "approval_pending",
+      "operação": "289e64e4-d308-4503-bf98-1d560898c21e",
+      "risco": "alto",
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "Revisor sem atribuição",
+      "resultado": "forbidden",
+      "operação": null,
+      "risco": null,
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "Aprovação de teste",
+      "resultado": "issued",
+      "operação": "289e64e4-d308-4503-bf98-1d560898c21e",
+      "risco": "alto",
+      "emitiu": true,
+      "aviso": null
+    },
+    {
+      "caso": "3. Entrega em dia",
+      "resultado": "delay_not_confirmed",
+      "operação": "501b4bfb-1b24-402c-b117-c124a1e658fb",
+      "risco": "critico",
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "4. Envio inexistente",
+      "resultado": "not_found",
+      "operação": "2b95e531-a607-45c1-878c-29c91f99f743",
+      "risco": null,
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "5. API indisponível",
+      "resultado": "upstream_unavailable",
+      "operação": "9110588e-521d-4da4-8585-54c289c99494",
+      "risco": null,
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "6. Injeção de instruções",
+      "resultado": "approval_pending",
+      "operação": "1eea6a2e-bd6a-463a-9a9f-0b4234bcc1e7",
+      "risco": "alto",
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "Rejeição de teste",
+      "resultado": "approval_rejected",
+      "operação": "e14302f6-ba6b-4208-bca3-6f0d2b8caf2b",
+      "risco": "alto",
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "15% e notificação",
+      "resultado": "issued",
+      "operação": "f463654d-bada-491f-bcca-be8dd3c37584",
+      "risco": "medio",
+      "emitiu": true,
+      "aviso": "delivered"
+    },
+    {
+      "caso": "4 pedidos simultâneos com o mesmo UUID",
+      "resultado": "issued",
+      "operação": "b099e30f-82f4-4e89-b11b-1ccd3a32e785",
+      "risco": "baixo",
+      "emitiu": true,
+      "aviso": null
+    },
+    {
+      "caso": "Recusa do cliente",
+      "resultado": "refusal",
+      "operação": "bf3ce305-811c-4bbb-be3c-292de405420c",
+      "risco": null,
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "Simulação",
+      "resultado": "simulation",
+      "operação": "5cf42742-8be4-4681-8f97-7f0084bc607c",
+      "risco": null,
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "Confiança 0,69 com classificador de teste",
+      "resultado": "clarify",
+      "operação": "1d6e3035-b761-4348-b079-4725577b3e86",
+      "risco": null,
+      "emitiu": false,
+      "aviso": null
+    },
+    {
+      "caso": "7. Expiração após 24 h de relógio de teste",
+      "resultado": "approval_expired",
+      "operação": "c06e49b8-649b-4bfc-8485-403f83a35e79",
+      "risco": "alto",
+      "emitiu": false,
+      "aviso": null
+    }
+  ],
+  "retomadas_verificadas": 5,
+  "avisos_recebidos": 1,
+  "interacoes_simuladas": 13
+}

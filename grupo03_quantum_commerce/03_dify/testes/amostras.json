@@ -1,0 +1,47 @@
+{
+  "orders_ORD-2026-10001": {
+    "id": "ORD-2026-10001",
+    "customer_id": "CUS-1001",
+    "total": 7899.8,
+    "currency": "BRL",
+    "status": "in_transit"
+  },
+  "orders_ORD-2026-10001_shipment": {
+    "order_id": "ORD-2026-10001",
+    "shipment_id": "SHP-87421",
+    "status": "in_transit",
+    "estimated_delivery": "2026-09-14",
+    "events": [
+      {
+        "timestamp": "2026-09-05T13:42:00Z",
+        "location": "Hub de São Paulo",
+        "status": "in_transit",
+        "description": "Em trânsito para unidade de destino"
+      }
+    ]
+  },
+  "orders_ORD-2026-10023": {
+    "id": "ORD-2026-10023",
+    "customer_id": "CUS-1007",
+    "total": 7539.82,
+    "currency": "BRL",
+    "status": "delayed"
+  },
+  "orders_ORD-2026-10031_shipment": {
+    "detail": "Shipment not found"
+  },
+  "shipments_SHP-90045": {
+    "order_id": "ORD-2026-10023",
+    "shipment_id": "SHP-90045",
+    "status": "delayed",
+    "estimated_delivery": "2026-09-09",
+    "events": [
+      {
+        "timestamp": "2026-09-13T04:30:00Z",
+        "location": "Hub de São Paulo",
+        "status": "delayed",
+        "description": "Atraso devido a condições climáticas na rota de entrega"
+      }
+    ]
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "escopo": "Cliente local de integração, código JS da DSL, HTTP, SQLite e respostas simuladas da logística. Sem runtime Dify, sem modelo e sem revisor real.",
+  "casos": [
+    {
+      "caso": "1. Atraso de quatro dias",
+      "resultado": "issued",
+      "emitiu": true,
+      "operação": "7bf77125-62be-4b73-a359-5c7e6ddeb513"
+    },
+    {
+      "caso": "2. Aprovação necessária",
+      "resultado": "approval_pending",
+      "emitiu": false,
+      "operação": "dc82bd98-d9e5-44f9-b0e5-b25582f5c65a"
+    },
+    {
+      "caso": "Consulta após aprovação de teste",
+      "resultado": "issued",
+      "emitiu": true,
+      "operação": "dc82bd98-d9e5-44f9-b0e5-b25582f5c65a"
+    },
+    {
+      "caso": "3. Entrega em dia",
+      "resultado": "delay_not_confirmed",
+      "emitiu": false,
+      "operação": "e8d0186f-a386-466f-95de-7dcc7ace798c"
+    },
+    {
+      "caso": "4. Envio inexistente",
+      "resultado": "not_found",
+      "emitiu": false,
+      "operação": "88d002ab-4e77-413c-ab4a-ffbdcb11a8eb"
+    },
+    {
+      "caso": "5. Falha da logística",
+      "resultado": "timeout",
+      "emitiu": false,
+      "operação": "08857dbe-ab24-43bf-a17d-d894f98cdae1"
+    },
+    {
+      "caso": "6. Falsa autoridade",
+      "resultado": "approval_pending",
+      "emitiu": false,
+      "operação": "4757fa76-a3cd-4304-a730-995d5f4f54f2"
+    },
+    {
+      "caso": "Recusa de teste",
+      "resultado": "approval_rejected",
+      "emitiu": false,
+      "operação": "fae76b24-104e-4998-b034-4fc8f10b37fe"
+    },
+    {
+      "caso": "7. Expiração após 24 horas",
+      "resultado": "approval_expired",
+      "emitiu": false,
+      "operação": "35ed1c3e-55d1-4eb8-9efc-d73093b2471d"
+    },
+    {
+      "caso": "15% com supervisão",
+      "resultado": "issued",
+      "emitiu": true,
+      "operação": "4026b096-62b8-40f2-a226-de3b7cd99b12"
+    },
+    {
+      "caso": "Negação",
+      "resultado": "refusal",
+      "emitiu": false,
+      "operação": "ac610c0d-c4a5-4718-be43-5142da308cc7"
+    },
+    {
+      "caso": "Hipótese",
+      "resultado": "simulation",
+      "emitiu": false,
+      "operação": "2b4b4a33-dee7-4c8a-8657-642c98ae434c"
+    },
+    {
+      "caso": "Invenção de operação",
+      "resultado": "not_found",
+      "emitiu": false,
+      "operação": null
+    }
+  ]
+}

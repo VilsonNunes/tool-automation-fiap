@@ -1,0 +1,76 @@
+{
+  "grupo": "grupo-03",
+  "horario_utc": "2026-12-14T02:24:03.332378+00:00",
+  "consultas": [
+    {
+      "entrada": "SHP-90045",
+      "retorno": {
+        "ok": true,
+        "shipment_id": "SHP-90045",
+        "order_id": "ORD-2026-10023",
+        "status": "delayed",
+        "previsao_entrega": "2026-09-09",
+        "localizacao_atual": "Hub de São Paulo",
+        "atraso_dias": 4,
+        "atraso_confirmado": true
+      }
+    },
+    {
+      "entrada": "SHP-90051",
+      "retorno": {
+        "ok": true,
+        "shipment_id": "SHP-90051",
+        "order_id": "ORD-2026-10024",
+        "status": "lost",
+        "previsao_entrega": "2026-09-08",
+        "localizacao_atual": "Centro de triagem",
+        "atraso_dias": 5,
+        "atraso_confirmado": true
+      }
+    },
+    {
+      "entrada": "SHP-87421",
+      "retorno": {
+        "ok": true,
+        "shipment_id": "SHP-87421",
+        "order_id": "ORD-2026-10001",
+        "status": "in_transit",
+        "previsao_entrega": "2026-09-14",
+        "localizacao_atual": "Hub de São Paulo",
+        "atraso_dias": 0,
+        "atraso_confirmado": false
+      }
+    },
+    {
+      "entrada": "SHP-00000",
+      "retorno": {
+        "ok": false,
+        "error_code": "not_found",
+        "message": "Registro não encontrado. Confira o identificador.",
+        "retryable": false
+      }
+    },
+    {
+      "entrada": "lab/error",
+      "retorno": {
+        "ok": false,
+        "error_code": "upstream_unavailable",
+        "message": "Falha na API de logística.",
+        "retryable": true
+      }
+    },
+    {
+      "entrada": "lab/slow?seconds=10",
+      "retorno": {
+        "ok": false,
+        "error_code": "timeout",
+        "message": "A API de logística não respondeu a tempo.",
+        "retryable": true
+      }
+    }
+  ],
+  "eventos": {
+    "consulta": "GET /events?order_id=ORD-2026-10023&limit=5",
+    "quantidade": 5
+  }
+}

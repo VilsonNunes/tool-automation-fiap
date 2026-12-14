@@ -1,0 +1,37 @@
+<!doctype html><html lang="pt-BR"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Commerce | Revisão humana</title>
+<style>body{font:17px/1.5 system-ui;color:#142d35;max-width:850px;margin:auto;padding:36px 18px}button,input{font:inherit;padding:9px 14px;margin:4px}button{background:#086752;color:white;border:0;border-radius:4px;cursor:pointer}article{border-top:1px solid #b9cdca;margin:18px 0;padding:12px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}#status{color:#065e4a}button:last-child.deny{background:#8e3043}</style>
+<h1>Revisão de cupons</h1><p>Grupo 03 · Quantum Commerce</p>
+<form id="login"><input id="token" type="password" autocomplete="off" required placeholder="Credencial individual" aria-label="Credencial individual"><button>Consultar fila</button></form>
+<p role="status" id="status"></p><section id="list"></section>
+<script>
+const byId=id=>document.getElementById(id);
+async function call(path,body){
+ const r=await fetch(path,{method:"POST",headers:{"X-Reviewer-Token":byId("token").value,"Content-Type":"application/json"},body:JSON.stringify(body),cache:"no-store"});
+ return r.json()
+}
+async function refresh(){
+ const result=await call("/review/inbox",{});byId("list").replaceChildren();
+ if(!result.ok){byId("status").textContent=result.message;return}
+ byId("status").textContent=result.role+" · "+result.items.length+" registro(s)";
+ for(const v of result.items){
+  const card=document.createElement("article"),detail=document.createElement("pre");
+  detail.textContent=JSON.stringify(v,null,2);card.append(detail);
+  if(v.approval_id){
+   const input=document.createElement("input");input.placeholder="Justificativa do parecer";input.maxLength=300;card.append(input);
+   for(const [action,title] of [["approved","Aprovar"],["rejected","Rejeitar"]]){
+    const b=document.createElement("button");b.textContent=title;b.className=action=="rejected"?"deny":"";
+    b.onclick=async()=>{if(input.value.trim().length<3){input.focus();return}
+     b.disabled=true;
+     try{const res=await call("/operations/"+v.operation_id+"/decision",{approval_id:v.approval_id,decision:action,comment:input.value});
+     await refresh();byId("status").textContent=res.message||res.state}finally{b.disabled=false}};
+    card.append(b)
+   }
+  }
+  byId("list").append(card)
+ }
+}
+byId("login").onsubmit=e=>{e.preventDefault();refresh().catch(()=>byId("status").textContent="Serviço indisponível.")};
+byId("token").oninput=()=>byId("list").replaceChildren()
+</script></html>

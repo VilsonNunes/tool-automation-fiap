@@ -46,3 +46,9 @@ build/
 # Temp
 *.tmp
 *.log
+
+# Grupo 03
+.env.local
+kb_index/
+node_modules/
+*.sqlite

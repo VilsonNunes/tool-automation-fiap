@@ -1,3 +1,84 @@
+# Quantum Commerce — Grupo 03
+
+**FIAP · AI Agents - Tools Automations and workflows**
+
+[Entrega do Grupo 03](grupo03_quantum_commerce/) · [Perguntas para testar o agente](grupo03_quantum_commerce/README.md#como-testar) · [Slide de apresentação](grupo03_quantum_commerce/slide_resumo.pptx)
+
+**Vilson Nunes, Charles Vallerry Rodrigues e Luis Rodney Rosa da Silva**
+
+Trabalhamos juntos nas quatro frentes, desde o desenho das decisões até a programação, os testes e a revisão das evidências. O agente consulta a entrega e decide se pode emitir um cupom ou se precisa encaminhar o pedido para análise humana.
+
+## Por onde começar
+
+- O [slide executivo](grupo03_quantum_commerce/slide_resumo.pptx) apresenta o problema, as regras de risco e o resultado do teste de concorrência. As [sete perguntas para o agente](grupo03_quantum_commerce/README.md#como-testar) ficam no material do grupo.
+- A [entrega em quatro frentes](grupo03_quantum_commerce/README.md) reúne o desenho, o n8n, o Dify e o agente Python. A matriz de sete cenários distingue as execuções no laboratório das simulações.
+- Para testar sem rede depois de instalar as dependências, use o [agente Python com LangGraph](grupo03_quantum_commerce/04_python/). A [demonstração](grupo03_quantum_commerce/04_python/demo.py) inclui a retomada após aprovação humana e o [relatório](grupo03_quantum_commerce/04_python/resultados_testes.txt) lista os testes locais.
+
+O [guia de configuração](grupo03_quantum_commerce/CONFIGURACAO.md) inclui os testes dos webhooks e o formulário de revisão. O [relatório de alterações](grupo03_quantum_commerce/REVISAO.md) distingue evidências de plataforma das validações locais.
+
+## Aplicação suplementar da Aula 06
+
+Esta [branch do Grupo 03](https://github.com/VilsonNunes/tool-automation-fiap/tree/grupo-03-aula06) está no fork do [repositório da API do professor](https://github.com/ivanlinscosta/tool-automation-fiap). A pasta `grupo03_quantum_commerce` contém o material do ZIP. Na raiz da branch mantivemos também a aplicação da aula, com a interface em React e o servidor em FastAPI.
+
+O [prompt](backend/prompts/agente_v1.md) orienta o atendimento. As [ferramentas](backend/tools.py) conferem o pedido e o e-mail da compra, consultam a entrega e aplicam as regras antes da emissão. O [controle das revisões](backend/revisao.py) conserva o protocolo da solicitação e o prazo de 24 horas.
+
+| Condição verificada | Decisão sobre o cupom | Motivo |
+| --- | --- | --- |
+| O cliente não comprovou a titularidade ou o pedido tem devolução ou reembolso | Bloquear a emissão automática | Proteger a compra e impedir compensações indevidas |
+| A logística não confirmou atraso | Não emitir e solicitar duas revisões independentes | A alegação do cliente não basta para conceder o desconto |
+| Atraso confirmado e percentual de até 10% | Emitir o cupom acadêmico | Aplicar a faixa de risco baixo |
+| Atraso confirmado e percentual acima de 10% até 25% | Emitir e registrar para acompanhamento | Permitir que a supervisão acompanhe o risco médio |
+| Atraso confirmado e percentual acima de 25% | Aguardar parecer da logística | Exigir revisão antes de uma compensação de alto valor |
+| Protocolo expirado ou rejeitado | Não emitir | Impedir o uso de um parecer vencido ou negativo |
+
+### Evidências
+
+O [registro das 16 conversas](backend/results/teste_v1.jsonl) preserva a execução de 07/12/2026 com os contatos ocultos. A linha 7 documenta a recusa por devolução ou reembolso. A linha 9 registra uma revisão pendente e a linha 10 registra a emissão de 8%. Os testes locais da [versão revisada](backend/results/testes_locais.txt) usam serviços simulados e cobrem o prazo de 24 horas.
+
+| Resposta com fonte | Consulta do pedido | Pedido de 30% em revisão | Cupom de 8% emitido |
+| --- | --- | --- | --- |
+| [Ver política](backend/results/01-politica.png) | [Ver pedido](backend/results/02-pedido.png) | [Ver bloqueio automático](backend/results/03-revisao.png) | [Ver emissão](backend/results/04-cupom.png) |
+
+No Dify, o [pedido em dia](grupo03_quantum_commerce/03_dify/evidencias/07_agente_10_sem_atraso.jpg) mostra o bloqueio da emissão por falta de atraso confirmado.
+
+### Como executar a aplicação da aula
+
+Use Python 3.12 e Node.js 20 ou superior. No PowerShell, abra a raiz da branch e execute os comandos abaixo. O modelo simulado dispensa uma chave. O chat consulta a API de dados da Quantum Commerce pela rede. Os registros de aprovação e os cupons ficam locais e temporários neste modo.
+
+```powershell
+npm --prefix frontend ci
+npm --prefix frontend run build
+Set-Location backend
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+$env:LLM_PROVIDER="mock"
+$env:QC_DEMO="1"
+$env:QC_REGISTRAR_LAB="0"
+.\.venv\Scripts\python.exe -m pytest -q
+.\.venv\Scripts\python.exe -m uvicorn main:app --host 127.0.0.1 --port 8104
+```
+
+Abra [o chat local](http://127.0.0.1:8104/) e envie as duas mensagens na mesma conversa. O e-mail abaixo pertence ao cliente fictício do laboratório.
+
+1. Onde está o pedido ORD-2026-10023? Meu e-mail é igor.santana@example.com.
+2. Quero um cupom de 8% pelo atraso.
+
+Para examinar as conversas já registradas, abra [as evidências locais](http://127.0.0.1:8104/?evidencias). Para repetir a bateria de perguntas com o ambiente configurado, use `.\.venv\Scripts\python.exe rodar_teste.py --isolado --saida results/nova_execucao.jsonl`. Essa opção mantém o histórico original.
+
+## Três limitações
+
+| Camada | Limitação observada |
+| --- | --- |
+| Fonte de dados | A aplicação da aula depende da disponibilidade da API para consultar os pedidos. A demonstração em LangGraph usa pedidos fictícios e uma data de referência fixa. |
+| Interpretação das mensagens | O modelo simulado e os testes diretos das regras não reproduzem todas as variações de resposta de um modelo de linguagem. |
+| Aprovação humana | O chat da aula registra o parecer sem concluir automaticamente a emissão. A retomada é demonstrada no grafo Python. As três frentes compartilham o serviço quando estão conectadas à mesma instância. O chat suplementar da aula mantém seu próprio histórico. |
+
+---
+
+## Documentação da API da disciplina
+
+O texto a seguir é o README original da [API Quantum Commerce](https://github.com/ivanlinscosta/tool-automation-fiap).
+
 # Quantum Commerce API
 ## Backend Oficial do Case de E-commerce
 

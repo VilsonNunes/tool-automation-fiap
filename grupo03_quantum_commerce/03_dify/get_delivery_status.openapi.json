@@ -1,0 +1,107 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Grupo 03 | Entregas Quantum Commerce",
+    "version": "2.0.0"
+  },
+  "servers": [
+    {
+      "url": "http://127.0.0.1:8786"
+    }
+  ],
+  "paths": {
+    "/bridge/lookup": {
+      "post": {
+        "operationId": "get_delivery_status",
+        "summary": "Consulte a entrega pelo pedido ou pelo envio. Informe os dois quando disponíveis.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "order_id": {
+                    "type": "string",
+                    "pattern": "^ORD-[0-9]{4}-[0-9]+$"
+                  },
+                  "shipment_id": {
+                    "type": "string",
+                    "pattern": "^SHP-[0-9]+$"
+                  },
+                  "request_id": {
+                    "type": "string",
+                    "format": "uuid",
+                    "description": "Identificador da mensagem fornecido pelo canal, obrigatório para compensar."
+                  }
+                },
+                "additionalProperties": false,
+                "anyOf": [
+                  {
+                    "required": [
+                      "order_id"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "shipment_id"
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Dados normalizados ou erro estruturado",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "ok": {
+                      "type": "boolean"
+                    },
+                    "order_id": {
+                      "type": "string"
+                    },
+                    "shipment_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "atraso_dias": {
+                      "type": "integer"
+                    },
+                    "atraso_confirmado": {
+                      "type": "boolean"
+                    },
+                    "localizacao_atual": {
+                      "type": "string",
+                      "nullable": true
+                    },
+                    "previsao_entrega": {
+                      "type": "string",
+                      "format": "date"
+                    },
+                    "error_code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "retryable": {
+                      "type": "boolean"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

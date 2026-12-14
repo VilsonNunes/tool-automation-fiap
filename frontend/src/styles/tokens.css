@@ -1,0 +1,30 @@
+/* Identidade visual FIAP: tema escuro, rosa como único acento. */
+:root {
+  --bg: #0b0b0d; /* fundo da página */
+  --surface: #141416; /* cards, mensagens do agente */
+  --surface-2: #18181c; /* campo de texto, painéis */
+  --border: #26262b;
+  --border-2: #2a2a30;
+  --text: #ffffff;
+  --text-2: #e6e6ea; /* corpo */
+  --muted: #b7b7be; /* texto secundário */
+  --subtle: #84848b; /* legendas, rodapé */
+  --faint: #6a6a74; /* só elementos não textuais: contraste < 4,5:1 */
+  --pink: #ed145b; /* rosa FIAP: ação primária e destaque */
+  --pink-light: #ff5c90; /* eyebrows e links sobre fundo escuro */
+  --pink-dark: #a8114f; /* bordas de destaque */
+  --pink-tint: #1f0e16; /* fundo de elemento destacado */
+  --success: #3cdc96;
+  --warning: #f5b841;
+  --danger: #ff5c5c;
+
+  --warning-bg: #1f1a0e;
+  --danger-bg: #1f0e0e;
+
+  --font: 'Avenir Next', Avenir, Montserrat, system-ui, sans-serif;
+  --font-mono: Consolas, 'JetBrains Mono', monospace;
+
+  --radius: 8px;
+  --radius-sm: 6px;
+  --coluna: 820px;
+}

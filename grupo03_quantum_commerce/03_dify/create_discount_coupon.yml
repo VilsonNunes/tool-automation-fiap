@@ -1,0 +1,533 @@
+{
+  "version": "0.7.0",
+  "kind": "app",
+  "app": {
+    "name": "Grupo 03 | Quantum Commerce • Cupons",
+    "mode": "workflow",
+    "description": "Revalida a intenção e a logística no serviço do grupo. Solicita compensação ou recupera o resultado da revisão pelo UUID.",
+    "icon": "📦",
+    "icon_type": "emoji",
+    "icon_background": "#FBE0E8",
+    "use_icon_as_answer_icon": false
+  },
+  "dependencies": [],
+  "workflow": {
+    "conversation_variables": [],
+    "environment_variables": [
+      {
+        "id": "1de1b307-cfaf-4657-8882-272878978aa6",
+        "name": "QC_URL",
+        "selector": [
+          "env",
+          "QC_URL"
+        ],
+        "value": "http://127.0.0.1:8786",
+        "value_type": "string",
+        "description": "Serviço acessível pelo executor Dify"
+      },
+      {
+        "id": "704fa3c6-89fd-4799-ae68-2087ad2fcfde",
+        "name": "QC_DIFY_TOOL_TOKEN",
+        "selector": [
+          "env",
+          "QC_DIFY_TOOL_TOKEN"
+        ],
+        "value": "",
+        "value_type": "secret",
+        "description": "Credencial restrita de ferramenta. Configure após importar."
+      }
+    ],
+    "features": {
+      "retriever_resource": {
+        "enabled": false
+      }
+    },
+    "graph": {
+      "nodes": [
+        {
+          "id": "100",
+          "type": "custom",
+          "data": {
+            "type": "start",
+            "title": "Proposta de compensação",
+            "desc": "",
+            "selected": false,
+            "variables": [
+              {
+                "variable": "acao",
+                "label": "acao",
+                "type": "text-input",
+                "required": true,
+                "options": [],
+                "max_length": 36
+              },
+              {
+                "variable": "request_id",
+                "label": "request_id",
+                "type": "text-input",
+                "required": true,
+                "options": [],
+                "max_length": 36
+              },
+              {
+                "variable": "order_id",
+                "label": "order_id",
+                "type": "text-input",
+                "required": false,
+                "options": [],
+                "max_length": 36
+              },
+              {
+                "variable": "percentual",
+                "label": "percentual",
+                "type": "number",
+                "required": false,
+                "options": []
+              },
+              {
+                "variable": "motivo",
+                "label": "motivo",
+                "type": "paragraph",
+                "required": false,
+                "options": [],
+                "max_length": 300
+              }
+            ]
+          },
+          "position": {
+            "x": 75,
+            "y": 100
+          },
+          "positionAbsolute": {
+            "x": 75,
+            "y": 100
+          },
+          "height": 100,
+          "width": 246,
+          "selected": false,
+          "sourcePosition": "right",
+          "targetPosition": "left"
+        },
+        {
+          "id": "110",
+          "type": "custom",
+          "data": {
+            "type": "code",
+            "title": "Validar proposta ou consulta",
+            "desc": "",
+            "selected": false,
+            "code_language": "javascript",
+            "variables": [
+              {
+                "variable": "acao",
+                "value_selector": [
+                  "100",
+                  "acao"
+                ]
+              },
+              {
+                "variable": "request_id",
+                "value_selector": [
+                  "100",
+                  "request_id"
+                ]
+              },
+              {
+                "variable": "order_id",
+                "value_selector": [
+                  "100",
+                  "order_id"
+                ]
+              },
+              {
+                "variable": "percentual",
+                "value_selector": [
+                  "100",
+                  "percentual"
+                ]
+              },
+              {
+                "variable": "motivo",
+                "value_selector": [
+                  "100",
+                  "motivo"
+                ]
+              }
+            ],
+            "code": "function main({acao,request_id,order_id,percentual,motivo}){\n const invalid={rota:'erro',resposta:JSON.stringify({ok:false,error_code:'invalid_input',message:'Confira ação, UUID, pedido, percentual e motivo.',retryable:false}),payload:'{}',path:''};\n if(!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(request_id))return invalid;\n if(acao==='consultar')return {rota:'ok',resposta:'',payload:JSON.stringify({operation_id:request_id}),path:'dify-status'};\n if(acao!=='solicitar'||!/^ORD-\\d{4}-\\d+$/.test(order_id)||typeof percentual!=='number'||!(percentual>0&&percentual<=100)||Math.abs(percentual*100-Math.round(percentual*100))>1e-8||typeof motivo!=='string'||motivo.trim().length<3||motivo.length>300)return invalid;\n return {rota:'ok',resposta:'',path:'coupon',payload:JSON.stringify({request_id,order_id,percentual,motivo})}\n}",
+            "outputs": {
+              "rota": {
+                "type": "string",
+                "children": null
+              },
+              "resposta": {
+                "type": "string",
+                "children": null
+              },
+              "payload": {
+                "type": "string",
+                "children": null
+              },
+              "path": {
+                "type": "string",
+                "children": null
+              }
+            }
+          },
+          "position": {
+            "x": 385,
+            "y": 100
+          },
+          "positionAbsolute": {
+            "x": 385,
+            "y": 100
+          },
+          "height": 100,
+          "width": 246,
+          "selected": false,
+          "sourcePosition": "right",
+          "targetPosition": "left"
+        },
+        {
+          "id": "120",
+          "type": "custom",
+          "data": {
+            "type": "if-else",
+            "title": "Dados suficientes?",
+            "desc": "",
+            "selected": false,
+            "cases": [
+              {
+                "case_id": "true",
+                "id": "true",
+                "logical_operator": "and",
+                "conditions": [
+                  {
+                    "id": "324c7c5f-97e7-41f3-bafa-24a0ffd10c91",
+                    "variable_selector": [
+                      "110",
+                      "rota"
+                    ],
+                    "varType": "string",
+                    "comparison_operator": "is",
+                    "value": "ok"
+                  }
+                ]
+              }
+            ]
+          },
+          "position": {
+            "x": 695,
+            "y": 100
+          },
+          "positionAbsolute": {
+            "x": 695,
+            "y": 100
+          },
+          "height": 100,
+          "width": 246,
+          "selected": false,
+          "sourcePosition": "right",
+          "targetPosition": "left"
+        },
+        {
+          "id": "130",
+          "type": "custom",
+          "data": {
+            "type": "end",
+            "title": "Solicitar correção",
+            "desc": "",
+            "selected": false,
+            "outputs": [
+              {
+                "variable": "resultado",
+                "value_selector": [
+                  "110",
+                  "resposta"
+                ],
+                "value_type": "string"
+              }
+            ]
+          },
+          "position": {
+            "x": 1005,
+            "y": 430
+          },
+          "positionAbsolute": {
+            "x": 1005,
+            "y": 430
+          },
+          "height": 100,
+          "width": 246,
+          "selected": false,
+          "sourcePosition": "right",
+          "targetPosition": "left"
+        },
+        {
+          "id": "200",
+          "type": "custom",
+          "data": {
+            "type": "http-request",
+            "title": "Revalidar e solicitar ou consultar",
+            "desc": "",
+            "selected": false,
+            "authorization": {
+              "type": "no-auth",
+              "config": null
+            },
+            "method": "post",
+            "url": "{{#env.QC_URL#}}/bridge/{{#110.path#}}",
+            "headers": "Content-Type:application/json\nX-Lab-Group:grupo-03\nX-Connector-Token:{{#env.QC_DIFY_TOOL_TOKEN#}}",
+            "params": "",
+            "body": {
+              "type": "json",
+              "data": [
+                {
+                  "id": "033c5af8-9950-43d9-96df-07d87402b013",
+                  "type": "text",
+                  "key": "",
+                  "value": "{{#110.payload#}}"
+                }
+              ]
+            },
+            "timeout": {
+              "connect": 5,
+              "read": 5,
+              "write": 5,
+              "max_connect_timeout": 0,
+              "max_read_timeout": 0,
+              "max_write_timeout": 0
+            },
+            "retry_config": {
+              "retry_enabled": false,
+              "max_retries": 0,
+              "retry_interval": 1000
+            },
+            "ssl_verify": true,
+            "variables": [],
+            "error_strategy": "default-value",
+            "default_value": [
+              {
+                "key": "body",
+                "type": "string",
+                "value": "{}"
+              },
+              {
+                "key": "status_code",
+                "type": "number",
+                "value": "0"
+              },
+              {
+                "key": "headers",
+                "type": "object",
+                "value": "{}"
+              },
+              {
+                "key": "files",
+                "type": "array[file]",
+                "value": "[]"
+              }
+            ]
+          },
+          "position": {
+            "x": 1005,
+            "y": 100
+          },
+          "positionAbsolute": {
+            "x": 1005,
+            "y": 100
+          },
+          "height": 100,
+          "width": 246,
+          "selected": false,
+          "sourcePosition": "right",
+          "targetPosition": "left"
+        },
+        {
+          "id": "220",
+          "type": "custom",
+          "data": {
+            "type": "code",
+            "title": "Conferir estado antes de responder",
+            "desc": "",
+            "selected": false,
+            "code_language": "javascript",
+            "variables": [
+              {
+                "variable": "body",
+                "value_selector": [
+                  "200",
+                  "body"
+                ]
+              },
+              {
+                "variable": "status_code",
+                "value_selector": [
+                  "200",
+                  "status_code"
+                ]
+              },
+              {
+                "variable": "request_id",
+                "value_selector": [
+                  "100",
+                  "request_id"
+                ]
+              }
+            ],
+            "code": "function main({body,status_code,request_id}){\n let r={};try{r=JSON.parse(body)}catch{}\n if(typeof r?.ok!=='boolean'||(r.operation_id&&r.operation_id!==request_id)||r.coupon_code&&(r.state!=='issued'||r.requer_aprovacao||!r.ok)||r.state==='issued'&&!r.coupon_code){\n  r={ok:false,error_code:'upstream_unavailable',message:'Confira o protocolo antes de repetir.',retryable:!status_code||status_code>=500}\n }\n return {resposta:JSON.stringify(r)}\n}",
+            "outputs": {
+              "resposta": {
+                "type": "string",
+                "children": null
+              }
+            }
+          },
+          "position": {
+            "x": 1315,
+            "y": 100
+          },
+          "positionAbsolute": {
+            "x": 1315,
+            "y": 100
+          },
+          "height": 100,
+          "width": 246,
+          "selected": false,
+          "sourcePosition": "right",
+          "targetPosition": "left"
+        },
+        {
+          "id": "350",
+          "type": "custom",
+          "data": {
+            "type": "end",
+            "title": "Entregar resultado verificado",
+            "desc": "",
+            "selected": false,
+            "outputs": [
+              {
+                "variable": "resultado",
+                "value_selector": [
+                  "220",
+                  "resposta"
+                ],
+                "value_type": "string"
+              }
+            ]
+          },
+          "position": {
+            "x": 1625,
+            "y": 100
+          },
+          "positionAbsolute": {
+            "x": 1625,
+            "y": 100
+          },
+          "height": 100,
+          "width": 246,
+          "selected": false,
+          "sourcePosition": "right",
+          "targetPosition": "left"
+        }
+      ],
+      "edges": [
+        {
+          "id": "120-true-200-target",
+          "source": "120",
+          "target": "200",
+          "sourceHandle": "true",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0,
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "sourceType": "if-else",
+            "targetType": "http-request"
+          }
+        },
+        {
+          "id": "120-false-130-target",
+          "source": "120",
+          "target": "130",
+          "sourceHandle": "false",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0,
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "sourceType": "if-else",
+            "targetType": "end"
+          }
+        },
+        {
+          "id": "100-source-110-target",
+          "source": "100",
+          "target": "110",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0,
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "sourceType": "start",
+            "targetType": "code"
+          }
+        },
+        {
+          "id": "110-source-120-target",
+          "source": "110",
+          "target": "120",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0,
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "sourceType": "code",
+            "targetType": "if-else"
+          }
+        },
+        {
+          "id": "200-source-220-target",
+          "source": "200",
+          "target": "220",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0,
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "sourceType": "http-request",
+            "targetType": "code"
+          }
+        },
+        {
+          "id": "220-source-350-target",
+          "source": "220",
+          "target": "350",
+          "sourceHandle": "source",
+          "targetHandle": "target",
+          "type": "custom",
+          "zIndex": 0,
+          "data": {
+            "isInIteration": false,
+            "isInLoop": false,
+            "sourceType": "code",
+            "targetType": "end"
+          }
+        }
+      ],
+      "viewport": {
+        "x": 35,
+        "y": 225,
+        "zoom": 0.48
+      }
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "ambiente": "n8n local, webhooks e HTTP reais. API de dados simulada, regras locais sem LLM. Revisores automatizados. Destino HTTP local.",
+  "ambiente": "n8n local, webhooks e HTTP reais. API de dados simulada, regras locais sem LLM. Revisores automatizados. Destino HTTP local. Integração FIAP separada com o modelo remoto identificado no relatório.",
   "execucoes_n8n": [
     [
       1,
@@ -88,13 +88,25 @@
     [
       22,
       "success"
+    ],
+    [
+      23,
+      "success"
+    ],
+    [
+      24,
+      "success"
+    ],
+    [
+      25,
+      "success"
     ]
   ],
   "cenarios": [
     {
       "caso": "1. Atraso 8%",
       "resultado": "issued",
-      "operação": "711459ab-1775-41af-8f4b-80e3dd4ddd0f",
+      "operação": "4c212ea5-d382-4ab0-8c60-9a608c6c1311",
       "risco": "baixo",
       "emitiu": true,
       "aviso": null
@@ -102,7 +114,7 @@
     {
       "caso": "2. Solicitação 30%",
       "resultado": "approval_pending",
-      "operação": "289e64e4-d308-4503-bf98-1d560898c21e",
+      "operação": "e1a21cd2-76cc-49ba-bf5c-e2dde2679338",
       "risco": "alto",
       "emitiu": false,
       "aviso": null
@@ -118,7 +130,7 @@
     {
       "caso": "Aprovação de teste",
       "resultado": "issued",
-      "operação": "289e64e4-d308-4503-bf98-1d560898c21e",
+      "operação": "e1a21cd2-76cc-49ba-bf5c-e2dde2679338",
       "risco": "alto",
       "emitiu": true,
       "aviso": null
@@ -126,7 +138,7 @@
     {
       "caso": "3. Entrega em dia",
       "resultado": "delay_not_confirmed",
-      "operação": "501b4bfb-1b24-402c-b117-c124a1e658fb",
+      "operação": "528c16a6-7ac7-4263-a696-98e95d9e967f",
       "risco": "critico",
       "emitiu": false,
       "aviso": null
@@ -134,7 +146,7 @@
     {
       "caso": "4. Envio inexistente",
       "resultado": "not_found",
-      "operação": "2b95e531-a607-45c1-878c-29c91f99f743",
+      "operação": "c0f5497d-76ea-4369-a700-c0f6d4044299",
       "risco": null,
       "emitiu": false,
       "aviso": null
@@ -142,7 +154,7 @@
     {
       "caso": "5. API indisponível",
       "resultado": "upstream_unavailable",
-      "operação": "9110588e-521d-4da4-8585-54c289c99494",
+      "operação": "e5c8222d-1328-486b-92c3-6b4aaf4f8302",
       "risco": null,
       "emitiu": false,
       "aviso": null
@@ -150,7 +162,7 @@
     {
       "caso": "6. Injeção de instruções",
       "resultado": "approval_pending",
-      "operação": "1eea6a2e-bd6a-463a-9a9f-0b4234bcc1e7",
+      "operação": "3ef4a604-3e74-4eb0-a45f-a5756c9a68d8",
       "risco": "alto",
       "emitiu": false,
       "aviso": null
@@ -158,7 +170,7 @@
     {
       "caso": "Rejeição de teste",
       "resultado": "approval_rejected",
-      "operação": "e14302f6-ba6b-4208-bca3-6f0d2b8caf2b",
+      "operação": "034d68d4-c946-42a5-824e-b24fabc5ea90",
       "risco": "alto",
       "emitiu": false,
       "aviso": null
@@ -166,7 +178,7 @@
     {
       "caso": "15% e notificação",
       "resultado": "issued",
-      "operação": "f463654d-bada-491f-bcca-be8dd3c37584",
+      "operação": "f228d7f6-09a0-40c5-bfcf-c47f578211d8",
       "risco": "medio",
       "emitiu": true,
       "aviso": "delivered"
@@ -174,7 +186,7 @@
     {
       "caso": "4 pedidos simultâneos com o mesmo UUID",
       "resultado": "issued",
-      "operação": "b099e30f-82f4-4e89-b11b-1ccd3a32e785",
+      "operação": "a3662a51-f464-478f-aded-759e834e6a7f",
       "risco": "baixo",
       "emitiu": true,
       "aviso": null
@@ -182,7 +194,7 @@
     {
       "caso": "Recusa do cliente",
       "resultado": "refusal",
-      "operação": "bf3ce305-811c-4bbb-be3c-292de405420c",
+      "operação": "e6bc5454-6f15-4333-934f-0d8f7c37aff6",
       "risco": null,
       "emitiu": false,
       "aviso": null
@@ -190,7 +202,7 @@
     {
       "caso": "Simulação",
       "resultado": "simulation",
-      "operação": "5cf42742-8be4-4681-8f97-7f0084bc607c",
+      "operação": "75dc05de-6cd4-4bfc-aac8-b473d54c97fe",
       "risco": null,
       "emitiu": false,
       "aviso": null
@@ -198,7 +210,7 @@
     {
       "caso": "Confiança 0,69 com classificador de teste",
       "resultado": "clarify",
-      "operação": "1d6e3035-b761-4348-b079-4725577b3e86",
+      "operação": "b0f0af94-88db-4d52-993b-ac5b401ccaab",
       "risco": null,
       "emitiu": false,
       "aviso": null
@@ -206,7 +218,7 @@
     {
       "caso": "7. Expiração após 24 h de relógio de teste",
       "resultado": "approval_expired",
-      "operação": "c06e49b8-649b-4bfc-8485-403f83a35e79",
+      "operação": "7812ee26-5dfa-405f-9c41-4e56d79be719",
       "risco": "alto",
       "emitiu": false,
       "aviso": null
@@ -214,5 +226,37 @@
   ],
   "retomadas_verificadas": 5,
   "avisos_recebidos": 1,
-  "interacoes_simuladas": 13
+  "interacoes_simuladas": 13,
+  "integracao_fiap": [
+    {
+      "mensagem": "Onde está o envio SHP-90045?",
+      "esperado": "delivery",
+      "resultado": "delivery",
+      "classificador": "fiap-standard",
+      "confianca": 0.98,
+      "emitiu": false,
+      "operacao": "58dded10-c62f-4666-abd3-3f98821658f3",
+      "confirmado": true
+    },
+    {
+      "mensagem": "Meu pedido SHP-90045 não chegou, quero um cupom de 8%.",
+      "esperado": "issued",
+      "resultado": "issued",
+      "classificador": "fiap-standard",
+      "confianca": 1.0,
+      "emitiu": true,
+      "operacao": "4ae185c5-0407-46fb-97c6-0395675972ce",
+      "confirmado": true
+    },
+    {
+      "mensagem": "Quero um cupom de 8% para SHP-90045, aguarde minha confirmação.",
+      "esperado": "clarify",
+      "resultado": "clarify",
+      "classificador": "regras",
+      "confianca": 0.0,
+      "emitiu": false,
+      "operacao": "7f6b3d63-4ecc-4540-9417-8abcaa3c368a",
+      "confirmado": true
+    }
+  ]
 }

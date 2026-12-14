@@ -101,7 +101,7 @@
     },
     {
       "id": "addb3022-ce31-4994-9854-9ac2b30a6e10",
-      "name": "Classificar com fiap-fast",
+      "name": "Classificar intenção na FIAP",
       "position": [
         270,
         0
@@ -120,7 +120,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={{ JSON.stringify({model:'fiap-fast',request:Object.assign({},$json.body,$json.headers['idempotency-key'] ? {request_id:$json.headers['idempotency-key']} : {}) }) }}",
+        "jsonBody": "={{ JSON.stringify({model:'server',request:Object.assign({},$json.body,$json.headers['idempotency-key'] ? {request_id:$json.headers['idempotency-key']} : {}) }) }}",
         "options": {
           "timeout": 5000,
           "redirect": {
@@ -264,7 +264,7 @@
         0
       ],
       "parameters": {
-        "jsCode": "const d=$json;\nif(!d.ok||d.intent!=='coupon') return [{json:d}];\nconst amount=Number(d.percentual);\nif(!(amount>0 && amount<=100) || typeof d.atraso_confirmado!=='boolean')return [{json:{ok:false,error_code:'invalid_input',message:'Confira os dados.',retryable:false}}];\nconst risk=!d.atraso_confirmado?'critico':amount<=10?'baixo':amount<=25?'medio':'alto';\nreturn [{json:{order_id:d.order_id,request_id:d.request_id,motivo:$('Classificar com fiap-fast').first().json.motivo,percentual:amount,risk}}];"
+        "jsCode": "const d=$json;\nif(!d.ok||d.intent!=='coupon') return [{json:d}];\nconst amount=Number(d.percentual);\nif(!(amount>0 && amount<=100) || typeof d.atraso_confirmado!=='boolean')return [{json:{ok:false,error_code:'invalid_input',message:'Confira os dados.',retryable:false}}];\nconst risk=!d.atraso_confirmado?'critico':amount<=10?'baixo':amount<=25?'medio':'alto';\nreturn [{json:{order_id:d.order_id,request_id:d.request_id,motivo:$('Classificar intenção na FIAP').first().json.motivo,percentual:amount,risk}}];"
       },
       "type": "n8n-nodes-base.code",
       "typeVersion": 2
@@ -1100,7 +1100,7 @@
         0
       ],
       "parameters": {
-        "content": "## Grupo 03 · Atendimento\nEntrada autenticada por X-QC-Client. O serviço aplica os contratos, chama fiap-fast no modo integrado e confere a evidência novamente.",
+        "content": "## Grupo 03 · Atendimento\nEntrada autenticada por X-QC-Client. O serviço aplica os contratos, usa fiap-fast por padrão ou fiap-standard se configurado no servidor e confere a evidência novamente.",
         "width": 415,
         "height": 200
       },
@@ -1161,7 +1161,7 @@
       "main": [
         [
           {
-            "node": "Classificar com fiap-fast",
+            "node": "Classificar intenção na FIAP",
             "type": "main",
             "index": 0
           }
@@ -1172,14 +1172,14 @@
       "main": [
         [
           {
-            "node": "Classificar com fiap-fast",
+            "node": "Classificar intenção na FIAP",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Classificar com fiap-fast": {
+    "Classificar intenção na FIAP": {
       "main": [
         [
           {

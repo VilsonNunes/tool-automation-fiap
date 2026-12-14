@@ -95,10 +95,18 @@ class Bridge:
             model=self.fast if source=="n8n-workflow" and "message" in data else None
             if source=="n8n-workflow" and "message" in data and not model and not self.local:
                 problem("classification_unavailable","Configure fiap-fast para a entrada em texto.",True)
-            decision=classify(msg,model)
+            # Somente o servidor configura o modelo. Registre se houve inferência de fato.
+            used = "estruturado" if "message" not in data else "regras"
+
+            def infer(message):
+                nonlocal used
+                used = getattr(model, "model", "teste")
+                return model(message)
+
+            decision=classify(msg, infer if model else None)
             attrs=decision.model_dump(mode="json")
             attrs["motivo"]=data.get("motivo","Compensação pelo atraso da entrega")
-            attrs["classifier"]="fiap-fast" if model else ("estruturado" if "message" not in data else "regras")
+            attrs["classifier"] = used
             attrs["request_id"]=key
             attrs["owner"]=owner
             if decision.intent=="other":
@@ -244,7 +252,7 @@ class Bridge:
 
     def route(self,path,body):
         if path=="/bridge/classify":
-            if body.get("model")!="fiap-fast":
+            if body.get("model") not in ("fiap-fast", "server"):
                 problem()
             return self.start(body["request"],"n8n-workflow")
         if path=="/bridge/dify":

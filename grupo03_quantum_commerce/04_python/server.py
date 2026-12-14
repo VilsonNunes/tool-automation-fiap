@@ -204,7 +204,10 @@ def main():
     model = Gateway(gateway_url, gateway_key, os.getenv("QC_MODEL", "fiap-standard")) if gateway_url else None
     data = args.data_dir or Path("data") / ("live" if args.live else "demo")
     agent = Agent(api, data, model=model, interactions=True)
-    fast=Gateway(gateway_url,gateway_key,"fiap-fast") if gateway_url else None
+    n8n_model = os.getenv("QC_N8N_MODEL", "fiap-fast")
+    if n8n_model not in {"fiap-fast", "fiap-standard"}:
+        cli.error("QC_N8N_MODEL deve ser fiap-fast ou fiap-standard.")
+    fast = Gateway(gateway_url, gateway_key, n8n_model) if gateway_url else None
     if gateway_url and not gateway_url.startswith("https://"):
         cli.error("O gateway de classificação exige HTTPS.")
     notify=os.getenv("QC_NOTIFY_URL")

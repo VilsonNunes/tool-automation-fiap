@@ -1,0 +1,42 @@
+{
+  "escopo": "Chamadas diretas ao gateway FIAP com dados fictícios. Nenhum segredo no relatório. A configuração do Dify permaneceu inalterada no provedor.",
+  "credencial_recebida_na_ultima_revisao": {
+    "utc": "2026-12-14T03:03:31+00:00",
+    "base": "https://fiap-ai-gateway-production.up.railway.app/v1",
+    "testes": [
+      {
+        "model": "fiap-standard",
+        "erro": "HTTPStatusError",
+        "http": 401
+      },
+      {
+        "model": "fiap-fast",
+        "erro": "HTTPStatusError",
+        "http": 401
+      }
+    ],
+    "http_models": 401
+  },
+  "controle_grupo_03_anterior": {
+    "utc": "2026-12-14T03:04:28+00:00",
+    "testes": [
+      {
+        "model": "fiap-standard",
+        "intent": "delivery",
+        "acordo": true
+      },
+      {
+        "model": "fiap-fast",
+        "erro": "HTTPStatusError",
+        "http": 404,
+        "upstream": "descontinuado"
+      }
+    ],
+    "http_models": 200,
+    "modelos": [
+      "fiap-fast",
+      "fiap-standard",
+      "fiap-embedding"
+    ]
+  }
+}

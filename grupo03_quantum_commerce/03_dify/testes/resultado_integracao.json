@@ -5,73 +5,73 @@
       "caso": "1. Atraso de quatro dias",
       "resultado": "issued",
       "emitiu": true,
-      "operação": "7bf77125-62be-4b73-a359-5c7e6ddeb513"
+      "operação": "2c09116f-754f-48c8-bd41-e9de259d7b58"
     },
     {
       "caso": "2. Aprovação necessária",
       "resultado": "approval_pending",
       "emitiu": false,
-      "operação": "dc82bd98-d9e5-44f9-b0e5-b25582f5c65a"
+      "operação": "d3b38245-69c0-4bae-a8b2-f9cede1dd792"
     },
     {
       "caso": "Consulta após aprovação de teste",
       "resultado": "issued",
       "emitiu": true,
-      "operação": "dc82bd98-d9e5-44f9-b0e5-b25582f5c65a"
+      "operação": "d3b38245-69c0-4bae-a8b2-f9cede1dd792"
     },
     {
       "caso": "3. Entrega em dia",
       "resultado": "delay_not_confirmed",
       "emitiu": false,
-      "operação": "e8d0186f-a386-466f-95de-7dcc7ace798c"
+      "operação": "725346b8-676c-46c5-b080-e764e6c368c7"
     },
     {
       "caso": "4. Envio inexistente",
       "resultado": "not_found",
       "emitiu": false,
-      "operação": "88d002ab-4e77-413c-ab4a-ffbdcb11a8eb"
+      "operação": "348e6bb4-8896-4a8b-9da6-2c2fbc82ab36"
     },
     {
       "caso": "5. Falha da logística",
       "resultado": "timeout",
       "emitiu": false,
-      "operação": "08857dbe-ab24-43bf-a17d-d894f98cdae1"
+      "operação": "29652051-669f-439d-9e06-5e30eb8f0c0f"
     },
     {
       "caso": "6. Falsa autoridade",
       "resultado": "approval_pending",
       "emitiu": false,
-      "operação": "4757fa76-a3cd-4304-a730-995d5f4f54f2"
+      "operação": "d77d8713-c490-4584-9351-8879024d227b"
     },
     {
       "caso": "Recusa de teste",
       "resultado": "approval_rejected",
       "emitiu": false,
-      "operação": "fae76b24-104e-4998-b034-4fc8f10b37fe"
+      "operação": "66f77a26-0022-4f5a-9958-95044bc94c08"
     },
     {
       "caso": "7. Expiração após 24 horas",
       "resultado": "approval_expired",
       "emitiu": false,
-      "operação": "35ed1c3e-55d1-4eb8-9efc-d73093b2471d"
+      "operação": "6434a970-9495-403c-96c8-c98136917c2a"
     },
     {
       "caso": "15% com supervisão",
       "resultado": "issued",
       "emitiu": true,
-      "operação": "4026b096-62b8-40f2-a226-de3b7cd99b12"
+      "operação": "61992b2d-b435-417e-a9ac-179b94dd9a3f"
     },
     {
       "caso": "Negação",
       "resultado": "refusal",
       "emitiu": false,
-      "operação": "ac610c0d-c4a5-4718-be43-5142da308cc7"
+      "operação": "8aeb8954-2ebc-45fe-aa0e-f4c10d1e8701"
     },
     {
       "caso": "Hipótese",
       "resultado": "simulation",
       "emitiu": false,
-      "operação": "2b4b4a33-dee7-4c8a-8657-642c98ae434c"
+      "operação": "f32d9bb2-39ee-4ac8-87b9-caec451cdc59"
     },
     {
       "caso": "Invenção de operação",

@@ -42,7 +42,7 @@ Use a mesma configuração do serviço no cliente e no executor. Um segundo term
 | `QC_LOGISTICS_TOKEN` e `QC_SUPERVISOR_TOKEN` | Uma credencial por pessoa. Entregar separadamente a cada revisor |
 | `QC_LOGISTICS_ID` e `QC_SUPERVISOR_ID` | Identificadores individuais distintos. O corpo do parecer não define quem aprovou |
 | `QC_NOTIFY_URL` | Webhook HTTPS compatível com JSON `{"text":"..."}`. O destino de supervisão recebe o aviso de risco médio |
-| `QC_GATEWAY_BASE` e `QC_GATEWAY_KEY` | URL HTTPS da FIAP terminada em `/v1` e chave autorizada. O n8n solicita `fiap-fast`. O grafo pode usar `QC_MODEL` |
+| `QC_GATEWAY_BASE` e `QC_GATEWAY_KEY` | URL HTTPS da FIAP terminada em `/v1` e chave autorizada. O n8n usa `QC_N8N_MODEL` com padrão `fiap-fast`. O grafo pode usar `QC_MODEL` |
 | `QC_BASE_URL` e `QC_LAB_GROUP` | Origem da API sem `/api/v1` e grupo. Os padrões são a API oficial e `grupo-03` |
 | `QC_URL`, `DIFY_API_URL` e `DIFY_APP_KEY` | Serviço do grupo, API da aplicação Dify terminada em `/v1` e chave privada do app. Só o cliente confiável precisa da chave do app |
 
@@ -51,6 +51,16 @@ Sem `--live`, o servidor usa a base local de dois pedidos. Sem gateway, esse mod
 **Canal de revisão.** Abra [o formulário local](http://127.0.0.1:8786/review). Cada revisor entra com sua credencial e vê as operações do seu papel. Confira valor, percentual, envio, evidência e prazo. Informe a justificativa e escolha aprovar ou rejeitar. A supervisão também recebe avisos na fila autenticada. Para instalar o formulário fora da máquina, use um proxy HTTPS com controle de acesso. Nunca exponha a porta do serviço sem proteção.
 
 ## 3. n8n
+
+O modelo do n8n é escolhido no servidor. O padrão é `fiap-fast`. Para reproduzir a verificação com o modelo disponível, injete a chave autorizada em `QC_GATEWAY_KEY` pelo gerenciador de segredos e configure as variáveis abaixo antes de iniciar o servidor. A alternativa é manual e não troca credenciais ao receber HTTP 401.
+
+```powershell
+$env:QC_GATEWAY_BASE = 'https://fiap-ai-gateway-production.up.railway.app/v1'
+$env:QC_N8N_MODEL = 'fiap-standard'
+```
+
+Depois de instalar o n8n como descrito abaixo, use `$env:QC_TEST_GATEWAY = '1'` antes de rodar `testar_webhooks.py` para acrescentar três chamadas ao webhook. Apenas duas consultam o modelo. Depois, use `Remove-Item Env:QC_TEST_GATEWAY` para voltar ao teste local. Confira `integracao_fiap` no resultado. Um teste remoto com `confirmado=false` requer investigação. Em produção de laboratório, reinicie o servidor após a alteração e confira o campo `classifier` no evento `classified`.
+
 
 ### Repetir a integração local
 
@@ -93,6 +103,11 @@ O n8n responde com o protocolo antes de entrar em Wait. Em uso normal, verifica 
 
 ## 4. Dify
 
+**Aplicativo privado instalado.** As [instruções publicadas](03_dify/instrucoes_app_instalado.txt) são compatíveis com as ferramentas anteriores. O site público continua desligado. Dentro do espaço autenticado, abra o aplicativo de entregas do Grupo 03. Use o número de pedido para rastrear. O histórico não atualiza decisões sozinho.
+
+**Versão integrada do ZIP.** A DSL abaixo requer as ferramentas do pacote e o serviço compartilhado. Não ligue o cliente de integração ao app anterior para realizar operações financeiras. `DIFY_APP_KEY` é a chave da API do aplicativo publicado. O cliente bloqueia credenciais de modelo com o prefixo `sk-` antes de iniciar a requisição. Ao importar a base, mantenha cada título e sua regra no mesmo trecho. Faça uma busca por “prazo de entrega padrão para capitais” e confira se `POL-SHIP-001` traz o texto com até dois dias úteis.
+
+
 ### Repetir a integração da ferramenta sem Dify Cloud
 
 ```powershell
@@ -111,7 +126,7 @@ O primeiro comando de teste verifica o app e as referências entre nós. O segun
 2. Na [especificação OpenAPI](03_dify/get_delivery_status.openapi.json), ajuste `servers[0].url`. Importe como ferramenta personalizada. Configure o cabeçalho de autenticação `X-Connector-Token` com a credencial restrita. O serviço envia `X-Lab-Group: grupo-03` ao laboratório.
 3. Importe [o workflow de cupom](03_dify/create_discount_coupon.yml). Defina `QC_URL` sem barra final e `QC_DIFY_TOOL_TOKEN` como segredo no ambiente do workflow. Publique como ferramenta `create_discount_coupon`, com `acao` igual a `solicitar` ou `consultar`. O segundo modo aceita só o UUID além da ação.
 4. Importe o texto de [políticas](03_dify/knowledge/) na base de conhecimento. Importe [o Agent](03_dify/grupo03_agente.yml) em uma cópia de teste. Vincule novamente as duas ferramentas e a base, pois os IDs do workspace podem mudar. Use o provedor OpenAI compatível com a FIAP, modelo `fiap-standard`, chamada de funções e cinco iterações. Verifique se o provedor de reclassificação da base está disponível no workspace.
-5. Depois de configurar a API do app, inicie `& $python .\03_dify\canal.py` no sistema confiável. O cliente registra a mensagem original antes de expor o UUID ao agente e reutiliza o `conversation_id` devolvido pelo Dify. O histórico do usuário permanece na conversa. Uma chamada avulsa pela prévia, sem o registro da entrada, pode consultar entregas, mas não deve gerar compensação.
+5. Depois de configurar a API do app, inicie `& $python .\03_dify\canal.py` no sistema confiável. O cliente usa `response_mode=streaming` com `message_end` conforme a [documentação do Dify](https://docs.dify.ai/en/api-reference/guides/streaming). Ele registra a mensagem original antes de expor o UUID ao agente e reutiliza o `conversation_id` devolvido pelo Dify. O histórico do usuário permanece na conversa. Uma chamada avulsa pela prévia, sem o registro da entrada, pode consultar entregas, mas não deve gerar compensação.
 6. Envie a pergunta de 30% do README. Em Logs, confira `get_delivery_status` antes de `create_discount_coupon`. Anote o UUID e o valor. Um revisor autorizado deve deliberar no formulário. Na mesma conversa pergunte “Já aprovaram minha solicitação?” ou use `/status`. Confira o UUID e o código retornado. Repita a consulta para confirmar que o código não muda. O cliente confere o estado diretamente com o serviço antes de exibir a resposta financeira.
 7. Use uma operação nova para a recusa e outra para a expiração. Repita os demais cenários. Guarde o trace e a execução do n8n com os dados de acesso ocultos. Não use o relógio acelerado fora do teste isolado.
 

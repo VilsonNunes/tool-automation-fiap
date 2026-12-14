@@ -45,6 +45,9 @@ def main():
              "N8N_RUNNERS_BROKER_LISTEN_ADDRESS":"127.0.0.1","N8N_SECURE_COOKIE":"false",
              "N8N_COMMUNITY_PACKAGES_ENABLED":"false","N8N_WEBHOOK_URL":url+"/",
              "PATH":str(Path(NODE).parent)+os.pathsep+os.environ["PATH"]}
+        for name in tuple(env):
+            if name.startswith(("QC_", "DIFY_", "FIAP_")):
+                env.pop(name)
         creds=folder/"creds.json"
         creds.write_text(json.dumps([{"id":i,"name":"Grupo 03 - "+label,"type":"httpHeaderAuth","data":{"name":h,"value":v}}
             for i,label,h,v in [("QC03Ingresso2026","Entrada","X-QC-Client",client),
@@ -78,6 +81,13 @@ def main():
                     time.sleep(1)
                 time.sleep(2)
                 report=run(session,agent,lab,current,folder,app)
+                if os.getenv("QC_TEST_GATEWAY") == "1":
+                    report["integracao_fiap"] = gateway_test(session, agent, app)
+                    with closing(sqlite3.connect(folder/".n8n"/"database.sqlite")) as db:
+                        report["execucoes_n8n"] = db.execute(
+                            "SELECT id,status FROM execution_entity WHERE workflowId=? ORDER BY id",
+                            (workflow["id"],)).fetchall()
+                    report["ambiente"] += " Integração FIAP separada com o modelo remoto identificado no relatório."
                 if len(sys.argv)>1:
                     Path(sys.argv[1]).write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf8")
         finally:
@@ -87,6 +97,40 @@ def main():
             sink.shutdown()
             agent.close()
             time.sleep(1)
+
+def gateway_test(session, agent, app):
+    """Exercita o webhook real com o modelo escolhido pelo operador e pedidos simulados."""
+    from classify import Gateway
+    base = "https://fiap-ai-gateway-production.up.railway.app/v1"
+    model = os.getenv("QC_N8N_MODEL", "fiap-fast")
+    if model not in {"fiap-fast", "fiap-standard"}:
+        raise ValueError("Modelo de teste inválido.")
+    app.bridge.fast = Gateway(base, os.environ["QC_GATEWAY_KEY"], model)
+    output = []
+    for message, expected in [
+        ("Onde está o envio SHP-90045?", "delivery"),
+        ("Meu pedido SHP-90045 não chegou, quero um cupom de 8%.", "issued"),
+        ("Quero um cupom de 8% para SHP-90045, aguarde minha confirmação.", "clarify"),
+    ]:
+        uid = str(uuid4())
+        response = session.post(url + "/webhook/coupon-request", headers=headers,
+                                json={"request_id": uid, "message": message})
+        response.raise_for_status()
+        data = response.json()
+        result = data.get("error_code") or data.get("state") or data.get("intent")
+        with agent.store.db() as db:
+            row = db.execute("SELECT detail FROM audit WHERE operation_id=? AND event IN "
+                             "('classified','input_blocked') ORDER BY rowid LIMIT 1", (uid,)).fetchone()
+        details = json.loads(row[0]) if row else {}
+        record = {"mensagem":message,"esperado":expected,"resultado":result,
+                  "classificador":details.get("classifier"),"confianca":details.get("confidence"),
+                  "emitiu":bool(data.get("coupon_code")),"operacao":uid}
+        record["confirmado"] = (result == expected and record["emitiu"] == (expected == "issued")
+                               and record["classificador"] == ("regras" if expected == "clarify" else model))
+        print("Webhook FIAP", result, record["classificador"], record["confirmado"], flush=True)
+        output.append(record)
+    return output
+
 
 def run(session,agent,lab,current,folder,app):
     results=[]
